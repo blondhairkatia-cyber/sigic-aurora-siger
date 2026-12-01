@@ -1,0 +1,6 @@
+Pasta de arquivos auxiliares do SIGIC.
+
+historico_simulacoes.txt - criado automaticamente pelo sistema (codigo_fonte.py).
+Cada simulacao (falha de cabo, manutencao, tempestade de poeira, modelagem)
+grava uma linha com o resultado, para rastreabilidade (governanca).
+Nao e preciso nenhum arquivo aqui para o sistema rodar.
