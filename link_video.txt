@@ -1,2 +1,5 @@
-Link do video (YouTube, "Nao listado"):
-COLE_O_LINK_AQUI
+Video de apresentacao - SIGIC Colonia Aurora Siger (YouTube, Nao listado):
+https://youtu.be/joafjExsrzM
+
+Aluno: Fhilipe Gasques Gregorio - RM 574609
+Repositorio: https://github.com/blondhairkatia-cyber/sigic-aurora-siger

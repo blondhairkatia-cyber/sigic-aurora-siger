@@ -1,0 +1,486 @@
+SIGIC - Exemplos de execucao (saidas reais do codigo_fonte.py)
+
+================================================================
+                      SIGIC - AURORA SIGER                      
+================================================================
+  1 - Visualizar a rede da colonia
+  2 - Consultar modulo
+  3 - Caminho minimo (Dijkstra)
+  4 - Explorar a rede (BFS e DFS)
+  5 - Detectar conexoes criticas
+  6 - Analisar eficiencia e otimizar
+  7 - Simular situacoes operacionais
+  8 - Modelagem matematica
+  9 - Sustentabilidade e governanca
+  0 - Sair
+
+Escolha uma opcao: ================================================================
+                  MAPA DA REDE - AURORA SIGER                   
+================================================================
+
+Conexoes (distancia / tempo de transmissao):
+  Usina Solar                <-> Armazenamento de Energia    400 m   8 ms
+  Armazenamento de Energia   <-> Centro de Controle          100 m   2 ms
+  Armazenamento de Energia   <-> Habitacao                   150 m   4 ms
+  Armazenamento de Energia   <-> Producao de Oxigenio        120 m   3 ms
+  Producao de Oxigenio       <-> Habitacao                    80 m   2 ms
+  Producao de Oxigenio       <-> Agricultura                 140 m   4 ms
+  Habitacao                  <-> Suporte Medico               60 m   2 ms
+  Habitacao                  <-> Centro de Controle           90 m   2 ms
+  Centro de Controle         <-> Suporte Medico              120 m   3 ms
+  Centro de Controle         <-> Agricultura                 130 m   4 ms
+  Centro de Controle         <-> Comunicacao                  70 m   1 ms
+  Comunicacao                <-> Laboratorio Cientifico      150 m   5 ms
+
+LISTA DE ADJACENCIA (peso = distancia em metros):
+  SOL: ENE(400)
+  ENE: SOL(400), CTL(100), HAB(150), OXI(120)
+  CTL: ENE(100), HAB(90), MED(120), AGR(130), COM(70)
+  HAB: ENE(150), OXI(80), MED(60), CTL(90)
+  OXI: ENE(120), HAB(80), AGR(140)
+  MED: HAB(60), CTL(120)
+  AGR: OXI(140), CTL(130)
+  COM: CTL(70), LAB(150)
+  LAB: COM(150)
+
+MATRIZ DE ADJACENCIA (0 = sem conexao direta):
+         SOL  ENE  CTL  HAB  OXI  MED  AGR  COM  LAB
+  SOL      0  400    0    0    0    0    0    0    0
+  ENE    400    0  100  150  120    0    0    0    0
+  CTL      0  100    0   90    0  120  130   70    0
+  HAB      0  150   90    0   80   60    0    0    0
+  OXI      0  120    0   80    0    0  140    0    0
+  MED      0    0  120   60    0    0    0    0    0
+  AGR      0    0  130    0  140    0    0    0    0
+  COM      0    0   70    0    0    0    0    0  150
+  LAB      0    0    0    0    0    0    0  150    0
+
+9 modulos, 12 conexoes, densidade da rede = 33%
+
+Pressione ENTER para voltar ao menu...================================================================
+                      SIGIC - AURORA SIGER                      
+================================================================
+  1 - Visualizar a rede da colonia
+  2 - Consultar modulo
+  3 - Caminho minimo (Dijkstra)
+  4 - Explorar a rede (BFS e DFS)
+  5 - Detectar conexoes criticas
+  6 - Analisar eficiencia e otimizar
+  7 - Simular situacoes operacionais
+  8 - Modelagem matematica
+  9 - Sustentabilidade e governanca
+  0 - Sair
+
+Escolha uma opcao: ================================================================
+                        CONSULTAR MODULO                        
+================================================================
+  SOL - Usina Solar
+  ENE - Armazenamento de Energia
+  CTL - Centro de Controle
+  HAB - Habitacao
+  OXI - Producao de Oxigenio
+  MED - Suporte Medico
+  AGR - Agricultura
+  COM - Comunicacao
+  LAB - Laboratorio Cientifico
+
+Digite o codigo do modulo: 
+Suporte Medico (MED)
+  Funcao ................ Atendimento e monitoramento de saude
+  Consumo ............... 15 kW
+  Prioridade ............ 5 de 5
+  Capacidade de reserva . 120 kWh
+  Comunicacao ........... nivel 4 de 5
+  Status ................ ativo
+  Conectado a ........... Habitacao (60 m), Centro de Controle (120 m)
+
+Pressione ENTER para voltar ao menu...================================================================
+                      SIGIC - AURORA SIGER                      
+================================================================
+  1 - Visualizar a rede da colonia
+  2 - Consultar modulo
+  3 - Caminho minimo (Dijkstra)
+  4 - Explorar a rede (BFS e DFS)
+  5 - Detectar conexoes criticas
+  6 - Analisar eficiencia e otimizar
+  7 - Simular situacoes operacionais
+  8 - Modelagem matematica
+  9 - Sustentabilidade e governanca
+  0 - Sair
+
+Escolha uma opcao: ================================================================
+                   CAMINHO MINIMO - DIJKSTRA                    
+================================================================
+Exemplo: origem ENE (Armazenamento) e destino MED (Suporte Medico)
+
+Modulo de origem: Modulo de destino: 
+Criterio:  1 - Energia (menor distancia)   2 - Dados (menor tempo)
+Escolha: 
+Melhor rota: Armazenamento de Energia -> Habitacao -> Suporte Medico
+Custo total: 210 m em 2 conexoes
+Enviando 15 kW, chegam 14.08 kW (perda de 0.92 kW = 6.1%)
+
+Pressione ENTER para voltar ao menu...================================================================
+                      SIGIC - AURORA SIGER                      
+================================================================
+  1 - Visualizar a rede da colonia
+  2 - Consultar modulo
+  3 - Caminho minimo (Dijkstra)
+  4 - Explorar a rede (BFS e DFS)
+  5 - Detectar conexoes criticas
+  6 - Analisar eficiencia e otimizar
+  7 - Simular situacoes operacionais
+  8 - Modelagem matematica
+  9 - Sustentabilidade e governanca
+  0 - Sair
+
+Escolha uma opcao: ================================================================
+                   CAMINHO MINIMO - DIJKSTRA                    
+================================================================
+Exemplo: origem ENE (Armazenamento) e destino MED (Suporte Medico)
+
+Modulo de origem: Modulo de destino: 
+Criterio:  1 - Energia (menor distancia)   2 - Dados (menor tempo)
+Escolha: 
+Melhor rota: Armazenamento de Energia -> Centro de Controle -> Comunicacao -> Laboratorio Cientifico
+Custo total: 8 ms em 3 conexoes
+
+Pressione ENTER para voltar ao menu...================================================================
+                      SIGIC - AURORA SIGER                      
+================================================================
+  1 - Visualizar a rede da colonia
+  2 - Consultar modulo
+  3 - Caminho minimo (Dijkstra)
+  4 - Explorar a rede (BFS e DFS)
+  5 - Detectar conexoes criticas
+  6 - Analisar eficiencia e otimizar
+  7 - Simular situacoes operacionais
+  8 - Modelagem matematica
+  9 - Sustentabilidade e governanca
+  0 - Sair
+
+Escolha uma opcao: ================================================================
+                  EXPLORAR A REDE - BFS E DFS                   
+================================================================
+Comecar a exploracao por qual modulo? 
+BFS (busca em largura) - modulos por distancia em saltos:
+  0 salto(s): Armazenamento de Energia
+  1 salto(s): Usina Solar, Centro de Controle, Habitacao, Producao de Oxigenio
+  2 salto(s): Suporte Medico, Agricultura, Comunicacao
+  3 salto(s): Laboratorio Cientifico
+
+DFS (busca em profundidade) - ordem de visita:
+  ENE -> SOL -> CTL -> HAB -> OXI -> AGR -> MED -> COM -> LAB
+
+Alcancou todos os modulos operando.
+
+Pressione ENTER para voltar ao menu...================================================================
+                      SIGIC - AURORA SIGER                      
+================================================================
+  1 - Visualizar a rede da colonia
+  2 - Consultar modulo
+  3 - Caminho minimo (Dijkstra)
+  4 - Explorar a rede (BFS e DFS)
+  5 - Detectar conexoes criticas
+  6 - Analisar eficiencia e otimizar
+  7 - Simular situacoes operacionais
+  8 - Modelagem matematica
+  9 - Sustentabilidade e governanca
+  0 - Sair
+
+Escolha uma opcao: ================================================================
+                       CONEXOES CRITICAS                        
+================================================================
+Metodo: remove cada cabo/modulo e verifica com BFS se a rede se parte.
+
+Cabos criticos (se romperem, isolam parte da base):
+  ! Usina Solar <-> Armazenamento de Energia (400 m)
+  ! Centro de Controle <-> Comunicacao (70 m)
+  ! Comunicacao <-> Laboratorio Cientifico (150 m)
+
+Modulos criticos (se cairem, isolam outros):
+  ! Armazenamento de Energia -> isola: Usina Solar
+  ! Centro de Controle -> isola: Comunicacao, Laboratorio Cientifico
+  ! Comunicacao -> isola: Laboratorio Cientifico
+
+Sugestao: criar cabos redundantes nesses pontos (ver opcao 9).
+
+Pressione ENTER para voltar ao menu...================================================================
+                      SIGIC - AURORA SIGER                      
+================================================================
+  1 - Visualizar a rede da colonia
+  2 - Consultar modulo
+  3 - Caminho minimo (Dijkstra)
+  4 - Explorar a rede (BFS e DFS)
+  5 - Detectar conexoes criticas
+  6 - Analisar eficiencia e otimizar
+  7 - Simular situacoes operacionais
+  8 - Modelagem matematica
+  9 - Sustentabilidade e governanca
+  0 - Sair
+
+Escolha uma opcao: ================================================================
+    EFICIENCIA OPERACIONAL - ENVIO A PARTIR DO ARMAZENAMENTO    
+================================================================
+Modulo                     Rota (m)  Pede kW  Chega kW   Efic.
+Centro de Controle              100       12     11.65   97.0%
+Habitacao                       150       25     23.90   95.6%
+Producao de Oxigenio            120       35     33.76   96.5%
+Suporte Medico                  210       15     14.08   93.9%
+Agricultura                     230       30     28.00   93.3%
+Comunicacao                     170       10      9.50   95.0%
+Laboratorio Cientifico          320       20     18.17   90.8%
+
+Eficiencia global da distribuicao: 94.60%
+Energia perdida nos cabos: 7.94 kW
+
+OTIMIZACAO: o melhor ponto para uma bateria auxiliar e Centro de Controle
+(perda cairia para 5.81 kW se a energia saisse de la)
+
+Pressione ENTER para voltar ao menu...================================================================
+                      SIGIC - AURORA SIGER                      
+================================================================
+  1 - Visualizar a rede da colonia
+  2 - Consultar modulo
+  3 - Caminho minimo (Dijkstra)
+  4 - Explorar a rede (BFS e DFS)
+  5 - Detectar conexoes criticas
+  6 - Analisar eficiencia e otimizar
+  7 - Simular situacoes operacionais
+  8 - Modelagem matematica
+  9 - Sustentabilidade e governanca
+  0 - Sair
+
+Escolha uma opcao: ================================================================
+                 SIMULAR SITUACOES OPERACIONAIS                 
+================================================================
+  1 - Romper um cabo (falha de conexao)
+  2 - Desligar um modulo (pane ou manutencao)
+  3 - Tempestade de poeira (usina solar perde producao)
+  4 - Restaurar a rede original
+  0 - Voltar
+
+Escolha:    1 - Usina Solar <-> Armazenamento de Energia (400 m)
+   2 - Armazenamento de Energia <-> Centro de Controle (100 m)
+   3 - Armazenamento de Energia <-> Habitacao (150 m)
+   4 - Armazenamento de Energia <-> Producao de Oxigenio (120 m)
+   5 - Producao de Oxigenio <-> Habitacao (80 m)
+   6 - Producao de Oxigenio <-> Agricultura (140 m)
+   7 - Habitacao <-> Suporte Medico (60 m)
+   8 - Habitacao <-> Centro de Controle (90 m)
+   9 - Centro de Controle <-> Suporte Medico (120 m)
+  10 - Centro de Controle <-> Agricultura (130 m)
+  11 - Centro de Controle <-> Comunicacao (70 m)
+  12 - Comunicacao <-> Laboratorio Cientifico (150 m)
+Numero do cabo a romper: 
+Cabo Armazenamento de Energia <-> Habitacao ROMPIDO.
+Rede continua inteira.
+Use a opcao 3 do menu principal para ver a nova rota.
+
+Pressione ENTER para voltar ao menu...================================================================
+                 SIMULAR SITUACOES OPERACIONAIS                 
+================================================================
+  1 - Romper um cabo (falha de conexao)
+  2 - Desligar um modulo (pane ou manutencao)
+  3 - Tempestade de poeira (usina solar perde producao)
+  4 - Restaurar a rede original
+  0 - Voltar
+
+Escolha: ================================================================
+                      SIGIC - AURORA SIGER                      
+================================================================
+  1 - Visualizar a rede da colonia
+  2 - Consultar modulo
+  3 - Caminho minimo (Dijkstra)
+  4 - Explorar a rede (BFS e DFS)
+  5 - Detectar conexoes criticas
+  6 - Analisar eficiencia e otimizar
+  7 - Simular situacoes operacionais
+  8 - Modelagem matematica
+  9 - Sustentabilidade e governanca
+  0 - Sair
+
+Escolha uma opcao: ================================================================
+                   CAMINHO MINIMO - DIJKSTRA                    
+================================================================
+Exemplo: origem ENE (Armazenamento) e destino MED (Suporte Medico)
+
+Modulo de origem: Modulo de destino: 
+Criterio:  1 - Energia (menor distancia)   2 - Dados (menor tempo)
+Escolha: 
+Melhor rota: Armazenamento de Energia -> Centro de Controle -> Suporte Medico
+Custo total: 220 m em 2 conexoes
+Enviando 15 kW, chegam 14.04 kW (perda de 0.96 kW = 6.4%)
+
+Pressione ENTER para voltar ao menu...================================================================
+                      SIGIC - AURORA SIGER                      
+================================================================
+  1 - Visualizar a rede da colonia
+  2 - Consultar modulo
+  3 - Caminho minimo (Dijkstra)
+  4 - Explorar a rede (BFS e DFS)
+  5 - Detectar conexoes criticas
+  6 - Analisar eficiencia e otimizar
+  7 - Simular situacoes operacionais
+  8 - Modelagem matematica
+  9 - Sustentabilidade e governanca
+  0 - Sair
+
+Escolha uma opcao: ================================================================
+                 SIMULAR SITUACOES OPERACIONAIS                 
+================================================================
+  1 - Romper um cabo (falha de conexao)
+  2 - Desligar um modulo (pane ou manutencao)
+  3 - Tempestade de poeira (usina solar perde producao)
+  4 - Restaurar a rede original
+  0 - Voltar
+
+Escolha: Codigo do modulo a desligar: 
+Centro de Controle DESLIGADO.
+SEM ENERGIA: Comunicacao, Laboratorio Cientifico
+
+Pressione ENTER para voltar ao menu...================================================================
+                 SIMULAR SITUACOES OPERACIONAIS                 
+================================================================
+  1 - Romper um cabo (falha de conexao)
+  2 - Desligar um modulo (pane ou manutencao)
+  3 - Tempestade de poeira (usina solar perde producao)
+  4 - Restaurar a rede original
+  0 - Voltar
+
+Escolha: Quanto a producao solar caiu (%)? Ex.: 60: 
+Producao solar: 180 kW -> 72 kW
+
+Vitais, sempre ligados (88 kW):
+  + Usina Solar                5 kW
+  + Armazenamento de Energia   8 kW
+  + Habitacao                  25 kW
+  + Producao de Oxigenio       35 kW
+  + Suporte Medico             15 kW
+Ligados com a energia que sobrou:
+  nenhum
+Em modo economia:
+  - Comunicacao                prioridade 3  10 kW
+  - Agricultura                prioridade 3  30 kW
+  - Laboratorio Cientifico     prioridade 2  20 kW
+
+Faltam 16 kW para os vitais: a bateria de 2000 kWh cobre por 125 horas (cerca de 5.2 dias).
+
+Pressione ENTER para voltar ao menu...================================================================
+                 SIMULAR SITUACOES OPERACIONAIS                 
+================================================================
+  1 - Romper um cabo (falha de conexao)
+  2 - Desligar um modulo (pane ou manutencao)
+  3 - Tempestade de poeira (usina solar perde producao)
+  4 - Restaurar a rede original
+  0 - Voltar
+
+Escolha: 
+Rede restaurada.
+
+Pressione ENTER para voltar ao menu...================================================================
+                 SIMULAR SITUACOES OPERACIONAIS                 
+================================================================
+  1 - Romper um cabo (falha de conexao)
+  2 - Desligar um modulo (pane ou manutencao)
+  3 - Tempestade de poeira (usina solar perde producao)
+  4 - Restaurar a rede original
+  0 - Voltar
+
+Escolha: ================================================================
+                      SIGIC - AURORA SIGER                      
+================================================================
+  1 - Visualizar a rede da colonia
+  2 - Consultar modulo
+  3 - Caminho minimo (Dijkstra)
+  4 - Explorar a rede (BFS e DFS)
+  5 - Detectar conexoes criticas
+  6 - Analisar eficiencia e otimizar
+  7 - Simular situacoes operacionais
+  8 - Modelagem matematica
+  9 - Sustentabilidade e governanca
+  0 - Sair
+
+Escolha uma opcao: ================================================================
+       MODELAGEM MATEMATICA - PERDA DE ENERGIA NOS CABOS        
+================================================================
+Formula:   E(d) = P . e^(-a.d)
+  E(d) = energia que chega ao modulo (kW)
+  P    = energia enviada (kW)
+  a    = taxa de perda do cabo = 0.0003 por metro
+  d    = distancia percorrida (m)
+
+Derivada: E'(d) = -a . P . e^(-a.d)   (sempre negativa)
+
+Enviando P = 100 kW:
+   d (m)   E(d) kW  perda kW     derivada
+       0    100.00      0.00      -0.0300
+     100     97.04      2.96      -0.0291
+     200     94.18      5.82      -0.0283
+     300     91.39      8.61      -0.0274
+     400     88.69     11.31      -0.0266
+     600     83.53     16.47      -0.0251
+     800     78.66     21.34      -0.0236
+
+Analise:
+  - E(d) e sempre decrescente (E'(d) < 0): todo metro a mais custa energia.
+  - A curva e convexa: a perda por metro diminui um pouco, mas nunca zera.
+  - Como e^(-a.d1) . e^(-a.d2) = e^(-a.(d1+d2)), as perdas de um caminho
+    dependem da SOMA das distancias. Por isso o Dijkstra por distancia
+    e a otimizacao certa: menor caminho = mais energia entregue.
+
+Pressione ENTER para voltar ao menu...================================================================
+                      SIGIC - AURORA SIGER                      
+================================================================
+  1 - Visualizar a rede da colonia
+  2 - Consultar modulo
+  3 - Caminho minimo (Dijkstra)
+  4 - Explorar a rede (BFS e DFS)
+  5 - Detectar conexoes criticas
+  6 - Analisar eficiencia e otimizar
+  7 - Simular situacoes operacionais
+  8 - Modelagem matematica
+  9 - Sustentabilidade e governanca
+  0 - Sair
+
+Escolha uma opcao: ================================================================
+              SUSTENTABILIDADE E GOVERNANCA (ESG)               
+================================================================
+PRIORIZACAO - sistemas vitais (prioridade 5):
+  Usina Solar, Armazenamento de Energia, Habitacao, Producao de Oxigenio, Suporte Medico
+
+RISCOS ENCONTRADOS PELO SISTEMA:
+  - Cabo unico Usina Solar <-> Armazenamento de Energia: duplicar (400 m)
+  - Cabo unico Centro de Controle <-> Comunicacao: duplicar (70 m)
+  - Cabo unico Comunicacao <-> Laboratorio Cientifico: duplicar (150 m)
+  - Armazenamento de Energia e ponto unico de falha para Usina Solar
+  - Centro de Controle e ponto unico de falha para Comunicacao, Laboratorio Cientifico
+  - Comunicacao e ponto unico de falha para Laboratorio Cientifico
+
+AMBIENTAL (uso sustentavel e menos desperdicio):
+  - Rotas pelo menor caminho reduzem a perda nos cabos (opcao 6).
+  - Bateria auxiliar no ponto otimo diminui a perda total.
+  - Em tempestade, cortar primeiro o que nao e vital (opcao 7 > 3).
+
+SOCIAL: vida da tripulacao primeiro -> oxigenio, habitacao e medico nunca cortam.
+
+GOVERNANCA (regras para as decisoes do sistema):
+  - Toda decisao segue criterios publicos: prioridade e distancia.
+  - O sistema sugere, a equipe humana do Centro de Controle aprova.
+  - Expansao organizada: novo modulo so entra ligado a 2 cabos.
+
+Pressione ENTER para voltar ao menu...================================================================
+                      SIGIC - AURORA SIGER                      
+================================================================
+  1 - Visualizar a rede da colonia
+  2 - Consultar modulo
+  3 - Caminho minimo (Dijkstra)
+  4 - Explorar a rede (BFS e DFS)
+  5 - Detectar conexoes criticas
+  6 - Analisar eficiencia e otimizar
+  7 - Simular situacoes operacionais
+  8 - Modelagem matematica
+  9 - Sustentabilidade e governanca
+  0 - Sair
+
+Escolha uma opcao: Encerrando o SIGIC. Ate a proxima missao!
